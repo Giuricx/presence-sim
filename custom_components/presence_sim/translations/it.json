@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "lights": {
+        "title": "Scegli le lampade",
+        "description": "Seleziona le lampade da usare nella simulazione. Le lampade già accese non vengono toccate. Le stanze sono ricavate dalle aree di Home Assistant; una lampada senza area forma una stanza da sola.",
+        "data": {
+          "lights": "Lampade"
+        }
+      },
+      "schedule": {
+        "title": "Orari della serata",
+        "description": "Scegli l'ora in cui la simulazione finisce e se deve iniziare al tramonto.",
+        "data": {
+          "bedtime": "Ora di dormire",
+          "use_sunset": "Inizia al tramonto"
+        }
+      },
+      "start_time": {
+        "title": "Inizio della serata",
+        "description": "Scegli l'ora in cui inizia la simulazione.",
+        "data": {
+          "evening_start": "Ora di inizio"
+        }
+      },
+      "away": {
+        "title": "Avvio automatico quando esci",
+        "description": "Seleziona le persone o i telefoni da controllare. La simulazione parte quando sono tutti fuori casa e si ferma quando qualcuno rientra. Se non selezioni nulla, avvii la simulazione dal pulsante.",
+        "data": {
+          "tracked_persons": "Persone o telefoni"
+        }
+      }
+    },
+    "error": {
+      "no_lights": "Seleziona almeno una lampada."
+    },
+    "abort": {
+      "single_instance_allowed": "Presence Sim è già configurato. Usa il pulsante Configura per cambiare le impostazioni."
+    }
+  },
+  "options": {
+    "step": {
+      "lights": {
+        "title": "Scegli le lampade",
+        "description": "Seleziona le lampade da usare nella simulazione. Le lampade già accese non vengono toccate. Le stanze sono ricavate dalle aree di Home Assistant; una lampada senza area forma una stanza da sola.",
+        "data": {
+          "lights": "Lampade"
+        }
+      },
+      "schedule": {
+        "title": "Orari della serata",
+        "description": "Scegli l'ora in cui la simulazione finisce e se deve iniziare al tramonto.",
+        "data": {
+          "bedtime": "Ora di dormire",
+          "use_sunset": "Inizia al tramonto"
+        }
+      },
+      "start_time": {
+        "title": "Inizio della serata",
+        "description": "Scegli l'ora in cui inizia la simulazione.",
+        "data": {
+          "evening_start": "Ora di inizio"
+        }
+      },
+      "away": {
+        "title": "Avvio automatico quando esci",
+        "description": "Seleziona le persone o i telefoni da controllare. La simulazione parte quando sono tutti fuori casa e si ferma quando qualcuno rientra. Se non selezioni nulla, avvii la simulazione dal pulsante.",
+        "data": {
+          "tracked_persons": "Persone o telefoni"
+        }
+      }
+    },
+    "error": {
+      "no_lights": "Seleziona almeno una lampada."
+    }
+  },
+  "entity": {
+    "switch": {
+      "simulation": {
+        "name": "Simulazione presenza"
+      }
+    }
+  }
+}

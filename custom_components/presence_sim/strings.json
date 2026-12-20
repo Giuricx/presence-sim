@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "lights": {
+        "title": "Choose your lights",
+        "description": "Select the lights to use in the simulation. Lights that are already on are not touched. Rooms come from your Home Assistant areas; a light without an area is a room by itself.",
+        "data": {
+          "lights": "Lights"
+        }
+      },
+      "schedule": {
+        "title": "Evening times",
+        "description": "Choose when the simulation ends and whether it starts at sunset.",
+        "data": {
+          "bedtime": "Bedtime",
+          "use_sunset": "Start at sunset"
+        }
+      },
+      "start_time": {
+        "title": "Evening start",
+        "description": "Choose when the simulation starts.",
+        "data": {
+          "evening_start": "Start time"
+        }
+      },
+      "away": {
+        "title": "Start automatically when you leave",
+        "description": "Select the people or phones to watch. The simulation starts when all of them are away and stops when someone comes home. If you select none, start it from the button.",
+        "data": {
+          "tracked_persons": "People or phones"
+        }
+      }
+    },
+    "error": {
+      "no_lights": "Select at least one light."
+    },
+    "abort": {
+      "single_instance_allowed": "Presence Sim is already set up. Use the Configure button to change its settings."
+    }
+  },
+  "options": {
+    "step": {
+      "lights": {
+        "title": "Choose your lights",
+        "description": "Select the lights to use in the simulation. Lights that are already on are not touched. Rooms come from your Home Assistant areas; a light without an area is a room by itself.",
+        "data": {
+          "lights": "Lights"
+        }
+      },
+      "schedule": {
+        "title": "Evening times",
+        "description": "Choose when the simulation ends and whether it starts at sunset.",
+        "data": {
+          "bedtime": "Bedtime",
+          "use_sunset": "Start at sunset"
+        }
+      },
+      "start_time": {
+        "title": "Evening start",
+        "description": "Choose when the simulation starts.",
+        "data": {
+          "evening_start": "Start time"
+        }
+      },
+      "away": {
+        "title": "Start automatically when you leave",
+        "description": "Select the people or phones to watch. The simulation starts when all of them are away and stops when someone comes home. If you select none, start it from the button.",
+        "data": {
+          "tracked_persons": "People or phones"
+        }
+      }
+    },
+    "error": {
+      "no_lights": "Select at least one light."
+    }
+  },
+  "entity": {
+    "switch": {
+      "simulation": {
+        "name": "Presence simulation"
+      }
+    }
+  }
+}
