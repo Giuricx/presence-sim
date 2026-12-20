@@ -12,12 +12,11 @@ Dalla versione 0.4 è disponibile un'estensione di Home Assistant. Si installa d
 
 ### Installazione con HACS
 
-1. Metti il progetto su GitHub e crea una release (per esempio `v0.4.0`).
-2. In Home Assistant apri HACS → Integrazioni.
-3. Apri il menu in alto a destra → Repository personalizzati.
-4. Incolla l'indirizzo del repository, scegli il tipo "Integration" e aggiungi.
-5. Cerca "Presence Sim" in HACS, installalo e riavvia Home Assistant.
-6. Vai in Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Presence Sim.
+1. In Home Assistant apri HACS → Integrazioni.
+2. Apri il menu in alto a destra → Repository personalizzati.
+3. Incolla l'indirizzo `https://github.com/Giuricx/presence-sim`, scegli il tipo "Integration" e aggiungi.
+4. Cerca "Presence Sim" in HACS, installalo e riavvia Home Assistant.
+5. Vai in Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Presence Sim.
 
 Servono Home Assistant 2025.1 o successivo e HACS (HACS si installa una volta sola, seguendo la guida ufficiale su https://hacs.xyz).
 
