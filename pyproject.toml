@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "presence-sim"
+version = "0.4.0"
+description = "Simulazione di presenza: luci smart credibili quando non sei a casa."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "presence-sim contributors" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+ha-test = ["pytest-homeassistant-custom-component==0.13.205"]
+
+[project.scripts]
+presence-sim = "presence_sim.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

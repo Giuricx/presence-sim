@@ -1,0 +1,51 @@
+# Configurazione di esempio per presence-sim.
+# Copia questo file in config.toml e modificalo.
+
+[home_assistant]
+# Indirizzo di Home Assistant (senza barra finale).
+url = "http://homeassistant.local:8123"
+
+[home]
+# Posizione della casa: serve per calcolare l'ora del tramonto.
+latitude = 45.4642
+longitude = 9.1900
+timezone = "Europe/Rome"
+# Inizio della finestra serale: "sunset" (al tramonto) oppure un orario "HH:MM".
+evening_start = "sunset"
+# Ora in cui la simulazione finisce e tutto resta spento.
+bedtime = "23:30"
+
+# Una [[rooms]] per ogni stanza o gruppo di lampade.
+# min_on_minutes e max_on_minutes sono facoltativi (default: 30 e 90).
+[[rooms]]
+name = "soggiorno"
+min_on_minutes = 60
+max_on_minutes = 150
+
+[[rooms.lamps]]
+entity_id = "light.soggiorno_divano"
+name = "Divano"
+
+[[rooms.lamps]]
+entity_id = "light.soggiorno_libreria"
+name = "Libreria"
+# brightness è facoltativo, da 1 a 255.
+brightness = 180
+
+[[rooms]]
+name = "cucina"
+min_on_minutes = 20
+max_on_minutes = 50
+
+[[rooms.lamps]]
+entity_id = "light.cucina"
+name = "Cucina"
+
+[[rooms]]
+name = "camera"
+min_on_minutes = 30
+max_on_minutes = 90
+
+[[rooms.lamps]]
+entity_id = "light.camera"
+name = "Camera"
