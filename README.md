@@ -4,43 +4,43 @@ Simulazione di presenza per luci smart: quando esci di casa, `presence-sim` acce
 
 ## A chi serve
 
-Va bene con 1 lampada, 3 lampade o 500 lampade, senza un ecosistema completo: basta che Home Assistant le controlli. Non servono abbonamenti, cloud o account di terze parti.
+Funziona con una lampada, con tre o con cinquecento. Basta che Home Assistant le controlli. Non servono abbonamenti, cloud o account di terze parti.
 
 ## Estensione Home Assistant (consigliata)
 
-Dalla versione 0.4 è disponibile un'estensione di Home Assistant. Si installa da HACS e si configura tutta dall'interfaccia: non serve il terminale e non serve Python.
+Dalla versione 0.4 c'è un'estensione per Home Assistant. Si installa da HACS e si configura dall'interfaccia, senza terminale e senza Python.
 
 ### Installazione
 
-Presence Sim non è ancora nel catalogo pubblico. Si aggiunge con il suo indirizzo GitHub, in un minuto.
+Presence Sim non è ancora nel catalogo pubblico. Per ora si aggiunge a mano, incollando l'indirizzo GitHub.
 
 **Home Assistant 2026.11 o successivo** (HACS è integrato e si chiama Marketplace):
 
-1. Vai in Impostazioni → Marketplace. Al primo accesso accetta l'avviso.
+1. Vai in Impostazioni -> Marketplace. Al primo accesso accetta l'avviso.
 2. In alto a destra scegli "Add from link".
-3. Incolla `https://github.com/Giuricx/presence-sim` e premi Add. Al primo uso collega GitHub con il codice che appare.
+3. Incolla `https://github.com/Giuricx/presence-sim` e premi Add. La prima volta ti chiede di collegare GitHub: approva il codice che appare.
 4. Cerca "Presence Sim", installa e riavvia Home Assistant.
 
 **Home Assistant dalla 2025.1 alla 2026.10** (con HACS installato, vedi https://hacs.xyz):
 
-1. Apri HACS → Integrazioni.
-2. Apri il menu in alto a destra → Repository personalizzati.
+1. Apri HACS -> Integrazioni.
+2. Apri il menu in alto a destra -> Repository personalizzati.
 3. Incolla `https://github.com/Giuricx/presence-sim`, scegli il tipo "Integration" e aggiungi.
 4. Cerca "Presence Sim", installa e riavvia Home Assistant.
 
-Poi, in tutti e due i casi: Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Presence Sim.
+Alla fine, in tutti e due i casi: Impostazioni -> Dispositivi e servizi -> Aggiungi integrazione, e scegli Presence Sim.
 
-Scorciatoia: [Aggiungi Presence Sim a Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=Giuricx&repository=presence-sim&category=integration).
+C'è anche un link diretto: [Aggiungi Presence Sim a Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=Giuricx&repository=presence-sim&category=integration).
 
 ### Configurazione guidata
 
-La procedura ti chiede, un passo alla volta:
+La procedura chiede, un passo alla volta:
 
-1. **Lampade**: scegli le lampade da usare, una o quante vuoi. Le stanze sono le aree di Home Assistant (Impostazioni → Aree e zone); una lampada senza area diventa una stanza da sola.
+1. **Lampade**: scegli le lampade da usare, una o quante vuoi. Le stanze sono le aree di Home Assistant (Impostazioni -> Aree e zone); una lampada senza area diventa una stanza da sola.
 2. **Orari**: l'ora di dormire e se iniziare al tramonto o a un'ora fissa.
 3. **Avvio automatico quando esci**: scegli le persone o i telefoni da controllare. Se non scegli nessuno, avvii e fermi la simulazione dal pulsante.
 
-Le impostazioni si cambiano in qualsiasi momento dal pulsante **Configura** dell'integrazione (Impostazioni → Dispositivi e servizi → Presence Sim).
+Per cambiarle in seguito usa il pulsante **Configura** dell'integrazione (Impostazioni -> Dispositivi e servizi -> Presence Sim).
 
 ### Uso
 
@@ -50,7 +50,7 @@ Le impostazioni si cambiano in qualsiasi momento dal pulsante **Configura** dell
 ### Cosa fa
 
 - Finestra serale: dal tramonto (calcolato con la posizione impostata in Home Assistant) all'ora di dormire.
-- Le stanze si accendono in ordine casuale, una dopo l'altra, con attese di 1–8 minuti per la prima e 5–20 minuti tra le stanze. Ogni stanza resta accesa 30–90 minuti, mai oltre l'ora di dormire.
+- Le stanze si accendono in ordine casuale, una dopo l'altra, con attese di 1-8 minuti per la prima e 5-20 minuti tra le stanze. Ogni stanza resta accesa 30-90 minuti, mai oltre l'ora di dormire.
 - Una stanza con molte lampade si accende e si spegne con una sola chiamata a Home Assistant: funziona anche con centinaia di lampade. Se le stanze sono troppe per il tempo fino a dormire, quelle in eccesso restano spente.
 - Le luci già accese prima di partire non vengono toccate. Fermando la simulazione si spengono solo le luci accese da lei.
 - Fuori da questa versione: la routine di movimento tra le stanze (v0.2) e l'apprendimento dalle tue abitudini (v0.3).
@@ -75,7 +75,7 @@ Il programma da terminale resta disponibile come alternativa. Non serve HACS.
 
 - Python 3.11 o successivo.
 - Home Assistant, che già controlla le tue lampade (Hue, Tuya, Shelly, Zigbee, Matter e tante altre marche).
-- Un token di Home Assistant: nel tuo profilo (in basso a sinistra) → Sicurezza → Token di accesso a lungo termine → Crea token. Copialo subito, perché Home Assistant lo mostra una volta sola.
+- Un token di Home Assistant: nel tuo profilo (in basso a sinistra) -> Sicurezza -> Token di accesso a lungo termine -> Crea token. Copialo subito, perché Home Assistant lo mostra una volta sola.
 
 ### Installazione
 
@@ -154,8 +154,8 @@ pytest tests_ha
 ## Roadmap
 
 - **v0.1** (disponibile): comandi start/stop/status/plan, finestra serale dal tramonto, stanze con orari casuali, ripristino sicuro.
-- **v0.2** (in programma): routine di movimento tra le stanze (soggiorno → cucina → bagno → camera) e passaggi dal corridoio.
-- **v0.3** (in programma): impara dagli ultimi 7–14 giorni e replica le tue serate tipiche.
+- **v0.2** (in programma): routine di movimento tra le stanze (soggiorno -> cucina -> bagno -> camera) e passaggi dal corridoio.
+- **v0.3** (in programma): impara dagli ultimi 7-14 giorni e replica le tue serate tipiche.
 - **v0.4** (questa versione): estensione HACS con configurazione dall'interfaccia, pulsante "Simulazione presenza" e avvio automatico quando esci.
 
 ## Licenza

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "presence-sim"
-version = "0.4.1"
+version = "0.4.2"
 description = "Simulazione di presenza: luci smart credibili quando non sei a casa."
 readme = "README.md"
 requires-python = ">=3.11"
