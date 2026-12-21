@@ -52,7 +52,9 @@ def parse_config(data: dict[str, Any]) -> Config:
 
     timezone_name = home.get("timezone")
     if not isinstance(timezone_name, str) or not timezone_name.strip():
-        raise ConfigError('home.timezone deve essere un nome di fuso orario, per esempio "Europe/Rome".')
+        raise ConfigError(
+            'home.timezone deve essere un nome di fuso orario, per esempio "Europe/Rome".'
+        )
     try:
         timezone = ZoneInfo(timezone_name)
     except (ZoneInfoNotFoundError, ValueError):
@@ -67,7 +69,9 @@ def parse_config(data: dict[str, Any]) -> Config:
         evening_start = _parse_clock(evening_raw, 'home.evening_start ("sunset" oppure HH:MM)')
 
     if "bedtime" not in home:
-        raise ConfigError('Manca home.bedtime, l\'ora in cui la simulazione finisce (per esempio "23:30").')
+        raise ConfigError(
+            'Manca home.bedtime, l\'ora in cui la simulazione finisce (per esempio "23:30").'
+        )
     bedtime = _parse_clock(home["bedtime"], "home.bedtime")
 
     rooms_raw = data.get("rooms")
@@ -138,14 +142,17 @@ def _parse_room(raw: Any, index: int, room_names: set[str], lamp_entities: set[s
                 f"{label} ({name}): {key} deve essere un numero intero di minuti maggiore di zero."
             )
     if min_on > max_on:
-        raise ConfigError(f"{label} ({name}): min_on_minutes non può essere maggiore di max_on_minutes.")
+        raise ConfigError(
+            f"{label} ({name}): min_on_minutes non può essere maggiore di max_on_minutes."
+        )
 
     lamps_raw = raw.get("lamps")
     if not isinstance(lamps_raw, list) or not lamps_raw:
         raise ConfigError(f"{label} ({name}): serve almeno una lampada in [[rooms.lamps]].")
     lamps: list[Lamp] = []
     for lamp_index, lamp_raw in enumerate(lamps_raw, start=1):
-        lamps.append(_parse_lamp(lamp_raw, f"{label} ({name}), lampada {lamp_index}", lamp_entities))
+        lamp_label = f"{label} ({name}), lampada {lamp_index}"
+        lamps.append(_parse_lamp(lamp_raw, lamp_label, lamp_entities))
 
     return Room(name=name, lamps=tuple(lamps), min_on_minutes=min_on, max_on_minutes=max_on)
 

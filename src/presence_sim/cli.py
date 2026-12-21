@@ -8,9 +8,10 @@ import random
 import signal
 import sys
 import time as _time
+from collections.abc import Sequence
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any
 
 from .backends.base import BackendError
 from .backends.home_assistant import HomeAssistantBackend
@@ -30,7 +31,9 @@ def build_parser() -> argparse.ArgumentParser:
         prog="presence-sim",
         description="Simulazione di presenza: luci credibili quando non sei a casa.",
     )
-    parser.add_argument("--state-dir", help="Cartella per i file di stato (default: ~/.presence-sim).")
+    parser.add_argument(
+        "--state-dir", help="Cartella per i file di stato (default: ~/.presence-sim)."
+    )
     commands = parser.add_subparsers(dest="command", required=True)
 
     start = commands.add_parser("start", help="Avvia la simulazione per la serata di oggi.")
@@ -82,7 +85,10 @@ def cmd_start(store: StateStore, config_path: str) -> int:
         )
     current = store.read_state()
     if current is not None and not is_state_stale(current):
-        print('C\'è già una simulazione in corso. Usa prima "presence-sim stop".', file=sys.stderr)
+        print(
+            'C\'è già una simulazione in corso. Usa prima "presence-sim stop".',
+            file=sys.stderr,
+        )
         return 1
     _install_sigterm_handler()
     backend = HomeAssistantBackend(config.home_assistant_url, token)
@@ -125,7 +131,7 @@ def cmd_plan(config_path: str, now: datetime | None = None) -> int:
     events = plan_evening(config, current, random.Random(config.seed))
     print(
         f"Anteprima della serata (presuppone tutte le luci spente). "
-        f"Finestra: {start:%H:%M}–{bedtime:%H:%M}."
+        f"Finestra: {start:%H:%M}-{bedtime:%H:%M}."
     )
     if not events:
         print("Nessun evento: la finestra serale è già finita.")
@@ -141,21 +147,21 @@ def format_status(state: dict[str, Any]) -> str:
     lines: list[str] = []
     lines.append(f"Simulazione in corso (avviata: {_format_timestamp(state.get('started_at'))}).")
     lines.append(
-        f"Finestra serale: {_format_timestamp(state.get('window_start'))} – "
+        f"Finestra serale: {_format_timestamp(state.get('window_start'))} - "
         f"{_format_timestamp(state.get('bedtime'))}."
     )
     lines.append(f"Azioni completate: {state.get('events_done')}/{state.get('events_total')}.")
     next_event = state.get("next_event")
     if isinstance(next_event, dict):
         verb = "accendi" if next_event.get("action") == ACTION_ON else "spegni"
-        lines.append(
-            f"Prossima azione: {_format_timestamp(next_event.get('at'))} {verb} {next_event.get('room')}."
-        )
+        at = _format_timestamp(next_event.get("at"))
+        lines.append(f"Prossima azione: {at} {verb} {next_event.get('room')}.")
     else:
         lines.append("Prossima azione: nessuna, la serata è quasi finita.")
     lamps = state.get("lamps_on") or []
     if lamps:
-        lines.append("Luci accese dalla simulazione: " + ", ".join(str(item) for item in lamps) + ".")
+        names = ", ".join(str(item) for item in lamps)
+        lines.append(f"Luci accese dalla simulazione: {names}.")
     else:
         lines.append("Nessuna luce accesa dalla simulazione in questo momento.")
     return "\n".join(lines)

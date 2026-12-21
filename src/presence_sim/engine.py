@@ -5,8 +5,9 @@ from __future__ import annotations
 import os
 import random
 import time as _time
+from collections.abc import Callable
 from datetime import datetime
-from typing import Any, Callable
+from typing import Any
 
 from .backends.base import BackendError, LightBackend
 from .clock import Clock
@@ -77,7 +78,7 @@ class Simulator:
                 self.out("La finestra serale è già finita: nessuna luce da simulare stasera.")
             return True
 
-        self.out(f"Simulazione avviata. Finestra serale: {start:%H:%M}–{bedtime:%H:%M}.")
+        self.out(f"Simulazione avviata. Finestra serale: {start:%H:%M}-{bedtime:%H:%M}.")
         for index, event in enumerate(self._events):
             self._done = index
             self._write_state()

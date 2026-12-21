@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import random
 from collections.abc import Callable
-from datetime import datetime, time, timezone
+from datetime import UTC, datetime, time
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -225,7 +225,7 @@ class PresenceSimManager:
     def _schedule_next(self) -> None:
         event = self._events[self._next_index]
         self._cancel_timer = async_track_point_in_utc_time(
-            self.hass, self._async_handle_timer, event.at.astimezone(timezone.utc)
+            self.hass, self._async_handle_timer, event.at.astimezone(UTC)
         )
 
     @callback
