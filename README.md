@@ -10,15 +10,27 @@ Va bene con 1 lampada, 3 lampade o 500 lampade, senza un ecosistema completo: ba
 
 Dalla versione 0.4 è disponibile un'estensione di Home Assistant. Si installa da HACS e si configura tutta dall'interfaccia: non serve il terminale e non serve Python.
 
-### Installazione con HACS
+### Installazione
 
-1. In Home Assistant apri HACS → Integrazioni.
+Presence Sim non è ancora nel catalogo pubblico. Si aggiunge con il suo indirizzo GitHub, in un minuto.
+
+**Home Assistant 2026.11 o successivo** (HACS è integrato e si chiama Marketplace):
+
+1. Vai in Impostazioni → Marketplace. Al primo accesso accetta l'avviso.
+2. In alto a destra scegli "Add from link".
+3. Incolla `https://github.com/Giuricx/presence-sim` e premi Add. Al primo uso collega GitHub con il codice che appare.
+4. Cerca "Presence Sim", installa e riavvia Home Assistant.
+
+**Home Assistant dalla 2025.1 alla 2026.10** (con HACS installato, vedi https://hacs.xyz):
+
+1. Apri HACS → Integrazioni.
 2. Apri il menu in alto a destra → Repository personalizzati.
-3. Incolla l'indirizzo `https://github.com/Giuricx/presence-sim`, scegli il tipo "Integration" e aggiungi.
-4. Cerca "Presence Sim" in HACS, installalo e riavvia Home Assistant.
-5. Vai in Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Presence Sim.
+3. Incolla `https://github.com/Giuricx/presence-sim`, scegli il tipo "Integration" e aggiungi.
+4. Cerca "Presence Sim", installa e riavvia Home Assistant.
 
-Servono Home Assistant 2025.1 o successivo e HACS (HACS si installa una volta sola, seguendo la guida ufficiale su https://hacs.xyz).
+Poi, in tutti e due i casi: Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Presence Sim.
+
+Scorciatoia: [Aggiungi Presence Sim a Home Assistant](https://my.home-assistant.io/redirect/hacs_repository/?owner=Giuricx&repository=presence-sim&category=integration).
 
 ### Configurazione guidata
 
