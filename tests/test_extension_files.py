@@ -32,6 +32,10 @@ def test_manifest_and_hacs_files():
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     assert project["project"]["version"] == manifest["version"]
 
+    import presence_sim
+
+    assert presence_sim.__version__ == manifest["version"]
+
 
 def test_integration_has_required_files():
     for name in ("__init__.py", "config_flow.py", "const.py", "manager.py", "switch.py"):

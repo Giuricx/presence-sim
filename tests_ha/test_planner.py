@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import random
 from datetime import datetime, time
 from zoneinfo import ZoneInfo
@@ -69,7 +70,7 @@ def test_events_stay_inside_window_and_cover_all_rooms():
         assert 30.0 <= minutes_on <= 90.0
 
     on_times = sorted(event.at for event in events if event.action == ACTION_ON)
-    gaps = [(b - a).total_seconds() / 60.0 for a, b in zip(on_times, on_times[1:])]
+    gaps = [(b - a).total_seconds() / 60.0 for a, b in itertools.pairwise(on_times)]
     assert all(5.0 <= gap <= 20.0 for gap in gaps)
     first_delay = (on_times[0] - START).total_seconds() / 60.0
     assert 1.0 <= first_delay <= 8.0

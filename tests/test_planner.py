@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import itertools
 import random
 from datetime import time, timedelta
 
@@ -47,7 +48,9 @@ def test_rooms_start_one_after_another_with_a_random_gap():
     events = plan_evening(config, at(17, 0), random.Random(7))
     on_events = sorted((e for e in events if e.action == ACTION_ON), key=lambda e: e.at)
     assert len(on_events) == 3
-    gaps = [(b.at - a.at).total_seconds() / 60.0 for a, b in zip(on_events, on_events[1:])]
+    gaps = [
+        (b.at - a.at).total_seconds() / 60.0 for a, b in itertools.pairwise(on_events)
+    ]
     assert all(
         NEXT_ROOM_GAP_MINUTES[0] - 1e-6 <= gap <= NEXT_ROOM_GAP_MINUTES[1] + 1e-6 for gap in gaps
     )

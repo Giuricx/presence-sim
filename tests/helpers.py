@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import datetime, time, timedelta
-from typing import Callable
 from zoneinfo import ZoneInfo
 
 from presence_sim.models import Config, HomeConfig, Lamp, Room
@@ -33,10 +33,15 @@ def at(hour: int, minute: int = 0, day: int = 20) -> datetime:
 
 
 def make_config(rooms=None, evening_start=time(18, 0), bedtime=time(23, 0), seed=7) -> Config:
-    """Configurazione di prova: 3 stanze con 1 lampada ciascuna, finestra 18:00–23:00."""
+    """Configurazione di prova: 3 stanze con 1 lampada ciascuna, finestra 18:00-23:00."""
     if rooms is None:
         rooms = (
-            Room("soggiorno", (Lamp("light.soggiorno", "Soggiorno"),), min_on_minutes=40, max_on_minutes=80),
+            Room(
+                "soggiorno",
+                (Lamp("light.soggiorno", "Soggiorno"),),
+                min_on_minutes=40,
+                max_on_minutes=80,
+            ),
             Room("cucina", (Lamp("light.cucina", "Cucina"),), min_on_minutes=20, max_on_minutes=40),
             Room("camera", (Lamp("light.camera", "Camera"),), min_on_minutes=30, max_on_minutes=60),
         )
