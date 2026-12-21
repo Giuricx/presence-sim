@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -26,7 +26,7 @@ from custom_components.presence_sim.const import (
 
 TZ = ZoneInfo("Europe/Rome")
 NOW = datetime(2030, 6, 20, 17, 0, tzinfo=TZ)
-NOW_UTC = NOW.astimezone(timezone.utc)
+NOW_UTC = NOW.astimezone(UTC)
 
 DEFAULT_DATA = {
     CONF_LIGHTS: ["light.a", "light.b", "light.c"],
