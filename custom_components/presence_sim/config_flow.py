@@ -143,7 +143,9 @@ class PresenceSimConfigFlow(_SettingsFlow, config_entries.ConfigFlow, domain=DOM
 
     @staticmethod
     @callback
-    def async_get_options_flow(config_entry: config_entries.ConfigEntry) -> config_entries.OptionsFlow:
+    def async_get_options_flow(
+        config_entry: config_entries.ConfigEntry,
+    ) -> config_entries.OptionsFlow:
         return PresenceSimOptionsFlow()
 
 

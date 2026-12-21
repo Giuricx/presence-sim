@@ -43,7 +43,9 @@ def _sunset_utc_hours(day: date, latitude: float, longitude: float) -> float | N
         + 282.634
     ) % 360.0
 
-    right_ascension = math.degrees(math.atan(0.91764 * math.tan(math.radians(sun_longitude)))) % 360.0
+    right_ascension = (
+        math.degrees(math.atan(0.91764 * math.tan(math.radians(sun_longitude)))) % 360.0
+    )
     longitude_quadrant = math.floor(sun_longitude / 90.0) * 90.0
     ascension_quadrant = math.floor(right_ascension / 90.0) * 90.0
     right_ascension = (right_ascension + longitude_quadrant - ascension_quadrant) / 15.0

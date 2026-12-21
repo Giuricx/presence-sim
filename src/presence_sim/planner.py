@@ -39,7 +39,9 @@ def evening_bounds(home: HomeConfig, now: datetime) -> tuple[datetime, datetime]
     else:
         sunset = sunset_local(day, home.latitude, home.longitude, home.timezone)
         if sunset is None:
-            sunset = datetime.combine(day, time(FALLBACK_EVENING_START_HOUR, 0), tzinfo=home.timezone)
+            sunset = datetime.combine(
+                day, time(FALLBACK_EVENING_START_HOUR, 0), tzinfo=home.timezone
+            )
         start = sunset.replace(second=0, microsecond=0)
     return start, bedtime
 
